@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glasgow to Karachi | Threaded Orbit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="orbit-app">
+    <section class="globe-panel">
+      <canvas id="globeCanvas" aria-label="3D globe connecting Glasgow and Karachi"></canvas>
+      <div class="twinkle-field" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="aurora-haze" aria-hidden="true"></div>
+      <div class="scanline"></div>
+      <div class="top-hud">
+        <div class="brand-chip story-chip">
+          <span>Threaded Orbit</span>
+          <strong>Maryam is holding Safi.</strong>
+          <small>One thread, two cities. Glasgow to Karachi.</small>
+        </div>
+        <div>
+          <span>Live destination</span>
+          <strong id="activePlace">Karachi</strong>
+        </div>
+        <div>
+          <span>Texture mode</span>
+          <strong id="textureStatus">Loading Earth</strong>
+        </div>
+      </div>
+      <div class="city-label glasgow-label" id="glasgowLabel">
+        <span>Me</span>
+        <strong>Glasgow</strong>
+      </div>
+      <div class="city-label karachi-label" id="karachiLabel">
+        <span>Her</span>
+        <strong>Karachi</strong>
+      </div>
+
+      <aside class="status-overlay">
+        <div class="signal-stack">
+          <div class="pulse-card">
+            <span class="pulse-dot"></span>
+            <div>
+              <strong id="signalText">Signal travelling...</strong>
+              <small>Glasgow to Karachi in a tiny loop of light</small>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div>
+              <span>Distance</span>
+              <strong>6,580 km</strong>
+            </div>
+            <div>
+              <span>Thread</span>
+              <strong>Unbroken</strong>
+            </div>
+            <div>
+              <span>Mode</span>
+              <strong id="modeText">Orbit</strong>
+            </div>
+          </div>
+
+          <p class="note">Drag Earth to explore. The thread keeps pulling back toward her.</p>
+        </div>
+      </aside>
+
+      <aside class="control-overlay">
+        <div>
+          <p class="kicker">Orbit controls</p>
+          <div class="controls">
+            <button id="boostBtn" type="button">Boost thread</button>
+            <button id="calmBtn" type="button">Calm orbit</button>
+            <button id="loveBtn" class="love-btn" type="button">I love you</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="kicker">Earth texture</p>
+          <div class="texture-controls" id="textureControls">
+            <button class="active" data-texture="real" type="button">Real</button>
+            <button data-texture="night" type="button">Night</button>
+            <button data-texture="topology" type="button">Topo</button>
+            <button data-texture="clean" type="button">Clean</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="kicker">Focus</p>
+          <div class="focus-controls">
+            <button data-focus="glasgow" type="button">Glasgow</button>
+            <button data-focus="karachi" type="button">Karachi</button>
+          </div>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
